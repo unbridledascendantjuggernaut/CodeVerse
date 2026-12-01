@@ -105,12 +105,29 @@ class Main {
         }
     }
 
-    // Rotate an Array
-    // https://leetcode.com/problems/rotate-array/description/
+    // a easy way to reverse an array.
 
 
-        public void rotate(int[] nums, int k) {
-            int n = nums.length;
+        public static void swap(int[] arr, int left, int right) {
+            int temp = arr[left];
+            arr[left] = arr[right];
+            arr[right] = temp;
+        }
+
+        public static void reverse(int[] arr, int left, int right) {
+
+            while (left < right) {
+                swap(arr, left, right);
+                left++;
+                right--;
+            }
+        }
+
+        // Rotate an Array
+        // https://leetcode.com/problems/rotate-array/description/
+
+        public void rotate(int[] arr, int k) {
+            int n = arr.length;
             // using recursion:
 
             k = k % n;
@@ -119,6 +136,9 @@ class Main {
                 k = k + n;
             }
 
+            reverse(arr, 0, n - 1);
+            reverse(arr, 0, k - 1);
+            reverse(arr, k, n - 1);
         } // not completed yet:
 
 
@@ -127,7 +147,7 @@ class Main {
 // 72.) Find floor value of a given target
 // https://www.geeksforgeeks.org/problems/floor-in-a-sorted-array-1587115620/1
 
-
+public static 
 
 
 
@@ -148,9 +168,9 @@ class Main {
     public static void main(String[] args) {
         int[] arr = { 1, 2, 3, 4 };
         // arr = {1, 2, 3, 4};
-        int res1 = search(arr, 3);
+        // int res1 = search(arr, 3);
 
-        System.out.println(res1);
+        // System.out.println(res1);
 
     }
 }

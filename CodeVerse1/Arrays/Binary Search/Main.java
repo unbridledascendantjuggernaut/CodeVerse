@@ -35,12 +35,6 @@ public static int binarySearch(int[] arr, int val){
 // 34. Find First and Last Position of Element in Sorted Array
 // Find First and Last Position of Element in Sorted Array - LeetCode
 
-class Solution {
-  public int[] searchRange(int[] nums, int target) {
-    ret
-  }
-}
-
 
 
 

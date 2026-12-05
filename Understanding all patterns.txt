@@ -1,0 +1,6 @@
+2D Array:
+
+Matrix Multiplication = 3 loops (ek ke andar ek)
+i -> row
+j -> column
+k -> multiplication traversal

@@ -63,7 +63,6 @@ class Main {
   }
 
   // 4th function:
-
   public static int allElementsGreaterThanX(int[] arr, int x) {
 
     int count = 0;
@@ -81,16 +80,224 @@ class Main {
   }
 
   // 5.) 5th function:
+  public static int findSpan(int[] arr) {
 
-  public static int findSpan(int[] arr){
-    
     int max = Integer.MIN_VALUE; // it creates a max (- ->infinity)
     int min = Integer.MAX_VALUE; // it creates min (+ -> infinity)
 
-    for(int i=0;i<arr.length;i++){
-      if(arr[i] > max)
+    int span = 0; // that means operator are holding (-) value.
+
+    for (int i = 0; i < arr.length; i++) {
+      if (arr[i] > max) {
+        max = Math.max(max, arr[i]);
+      } else {
+        min = Math.min(min, arr[i]);
+      }
+    }
+
+    span = max - min;
+
+    return span;
+  }
+
+  // find index of element target
+  public static int findTarget(int[] arr, int tar) {
+
+    int ans = 0;
+    for (int i = 0; i < arr.length; i++) {
+      if (arr[i] == tar) {
+        ans = i;
+      }
+    }
+
+    return ans;
+  }
+
+  // Way-1 : Long Method for reverse an Array will be:
+
+  // function for swap array value, it will be:
+  public static void swapArray(int[] arr, int left, int right) {
+
+    int temp = arr[left];
+    arr[left] = arr[right];
+    arr[right] = temp;
+
+  }
+
+  // reverse an array of all elements:
+  public static void reverseArray(int[] arr) {
+
+    int left = 0;
+    int right = arr.length - 1;
+
+    while (left < right) {
+      swapArray(arr, left, right); // it uses for swap a val bcoz it effective for time and space complexity.
+
+      left++;
+      right--;
+    }
+
+    for (int i = 0; i < arr.length; i++) {
+      // for printing the value of each and every index of an array will be:
+      System.out.println(arr[i]);
     }
   }
+
+  // Way-2 : the short method for reverse an Array will be:
+
+  // function for reverse an array:
+  public static void reverseArrayOptimize(int[] arr) {
+    int n = arr.length;
+
+    for (int i = 0; i < n / 2; i++) {
+
+      int temp = arr[i];
+      arr[i] = arr[n - i - 1];
+      arr[n - i - 1] = temp;
+
+    }
+
+    // for printing the value of that array's output will be:
+
+    for (int i = 0; i < n; i++) {
+      System.out.print(arr[i] + ", "); // for printing output
+    }
+
+  }
+
+  // function for reverse an a and b in a different way here:
+
+  public static void reverse(int[] arr, int left, int right) {
+
+    int temp = left;
+    left = right;
+    right = temp;
+
+    left++;
+    right--;
+
+  }
+
+  // function used for rotate an array:
+  public static void rotate(int[] arr, int k) {
+
+    int n = arr.length;
+    // if k is greater than number of size of an array:
+
+    k = k % n;
+
+    if (k < 0) {
+      k = k + n;
+    }
+
+    // for reverse let's a logic behind:
+    // -> (AB)' = (B'A')
+    // -> (B'A') = (BA)
+
+    reverse(arr, 0, n - 1); // firstly reverse full array already have
+    reverse(arr, 0, k - 1); // then get reverse all ele till kth ele.
+    reverse(arr, k, n - 1); // reverse now all left ele. after this.
+
+    // check is it ??:
+    for (int i = 0; i < arr.length; i++) {
+      System.out.print(arr[i] + ", ");
+    }
+  }
+
+  // function for find maximum sum of sub array:
+  public static int maxSubArray(int[] arr) {
+    int n = arr.length;
+
+    int max = Integer.MIN_VALUE;
+
+    for (int si = 0; si < n; si++) {
+      int cSum = 0;
+
+      for (int ei = 0; ei < n; ei++) {
+        cSum += arr[ei];
+      }
+
+      max = Math.max(max, cSum);
+    }
+
+    return max;
+  }
+
+  // function for using Kadane's Algorithm
+
+  public static int maxSumArrayKadane(int[] array) {
+
+    int meh = 0; // max ending here -> max sum ending at current idx
+
+    int maxSum = Integer.MIN_VALUE; // for getting output
+
+    for (int i = 0; i < array.length; i++) {
+      meh += array[i];
+
+      maxSum = Math.max(maxSum, meh);
+
+      if (meh < 0) {
+        meh = 0; // new SubArray from next idx
+      }
+    }
+
+    return maxSum;
+  }
+
+  // <~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~Binary
+  // Search~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~>
+
+  public static int findTargetElement(int[] arr, int target) {
+    int n = arr.length;
+    int left = 0;
+    int right = n-1;
+
+    while(left<=right){
+      int mid = (left+right)/2;
+
+      if(arr[mid] == target){
+        return mid;
+      } else if(arr[mid] < target){
+        left = mid+1;
+      } else{
+        right = mid-1;
+      }
+    }
+
+    return -1;
+  }
+
+  // function for find floor and ceil through binary search:
+  public static void findFloorCeil(int[] arr,int target){
+    
+    int floor = Integer.MIN_VALUE;
+    int ceil = Integer.MAX_VALUE;
+
+    int left = 0;
+    int right = arr.length-1;
+
+    while(left<=right){
+      int mid = (left+right)/2;
+
+      if(arr[mid] == target){
+        floor = arr[mid];
+        ceil = arr[mid];
+        break; // bug-1: Infinite loop when the target is found
+      } else if(arr[mid] < target){
+        floor = arr[mid];
+        left = mid+1;
+      } else{
+        ceil = arr[mid];
+        right = mid-1;
+      }
+  }
+
+  System.out.println("Floor of target is :" +floor);
+  System.out.println("Ceil of target is :" +ceil);
+  }
+
+  // find occurence for an array:
+
 
   public static void main(String[] args) {
 
@@ -196,19 +403,148 @@ class Main {
 
     // Span = (max-min) value of an array:
 
-    System.out.println("Enter the number of array elements you really want's!
-    yaar");
+    // int n = scn.nextInt(); // ask user for total array number they required
+
+    // int[] arr = new int[n];
+
+    // for(int i=0;i<n;i++){
+    // arr[i] = scn.nextInt(); // for take input
+    // }
+    // int ans = findSpan(arr);
+
+    // System.out.println("The span of this array will be : " + ans);
+
+    // 8.) Find index element of an target as an answer:
+
+    // System.out.println("Enter the number of array as an element you want's: ");
+
+    // int n = scn.nextInt(); // ask user for total array number they required
+
+    // int[] arr = new int[n];
+
+    // for (int i = 0; i < n; i++) {
+    // arr[i] = scn.nextInt(); // for take input
+    // }
+
+    // int ans = findTarget(arr,21);
+
+    // System.out.println("The index for the target will be: " + ans);
+
+    // // 9. Reverse an Array:
+
+    // System.out.println("Enter the number of array as an element you want's: ");
+
+    // int n = scn.nextInt(); // ask user for total array number they required
+
+    // int[] arr = new int[n];
+
+    // for (int i = 0; i < n; i++) {
+    // arr[i] = scn.nextInt(); // for take input
+    // }
+
+    // reverseArray(arr); // create a function for without written value
+
+    // // 9. Reverse an Array:
+
+    // System.out.println("Enter the number of array as an element you want's: ");
+
+    // int n = scn.nextInt(); // ask user for total array number they required
+
+    // int[] arr = new int[n];
+
+    // for (int i = 0; i < n; i++) {
+    // arr[i] = scn.nextInt(); // for take input
+    // }
+
+    // reverseArrayOptimize(arr); // create a function for without written value
+
+    // 10.) Rotate an Array:
+
+    // System.out.println("Enter the number of array as an element you want's: ");
+
+    // int n = scn.nextInt(); // ask user for total array number they required
+
+    // int[] arr = new int[n];
+
+    // for (int i = 0; i < n; i++) {
+    // arr[i] = scn.nextInt(); // for take input
+    // }
+
+    // rotate(arr,3); // create a function for without written value
+
+    // System.out.println("Enter the number of array as an element you want's: ");
+
+    // int n = scn.nextInt(); // ask user for total array number they required
+
+    // int[] arr = new int[n];
+
+    // for (int i = 0; i < n; i++) {
+    // arr[i] = scn.nextInt(); // for take input
+    // }
+
+    // int ans = maxSubArray(arr); // create a function for without written value
+    // System.out.println("The Maximum Sum of SubArray will be: " +ans);
+
+    // 11.) Using Kadane's Algorithm:
+    // System.out.println("Enter the number of array as an element you want's: ");
+
+    // int n = scn.nextInt(); // ask user for total array number they required
+
+    // int[] arr = new int[n];
+
+    // for (int i = 0; i < n; i++) {
+    // arr[i] = scn.nextInt(); // for take input
+    // }
+
+    // int ans = maxSumArrayKadane(arr); // create a function for without written
+    // value
+    // System.out.println("The Maximum Sum of SubArray will be: " + ans);
+
+    // <~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~Binary
+    // Search~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~>
+
+    // System.out.println("Enter the number of array as an element you want's: ");
+
+    // int n = scn.nextInt(); // ask user for total array number they required
+
+    // int[] arr = new int[n];
+
+    // for (int i = 0; i < n; i++) {
+    //   arr[i] = scn.nextInt(); // for take input
+    // }
+
+    // int ans = findTargetElement(arr, 4); // create a function for without written value
+    // System.out.println("The index of Target Element: " + ans);
+
+
+    // For finding the floor and ceil in an array:
+    // System.out.println("Enter the number of array as an element you want's: ");
+
+    // int n = scn.nextInt(); // ask user for total array number they required
+
+    // int[] arr = new int[n];
+
+    // for (int i = 0; i < n; i++) {
+    //   arr[i] = scn.nextInt(); // for take input
+    // }
+
+    // findFloorCeil(arr, 10); // create a function for without written value
+
+
+    // The first and last occurence will be by function:
+    
+    System.out.println("Enter the number of array as an element you want's: ");
 
     int n = scn.nextInt(); // ask user for total array number they required
 
     int[] arr = new int[n];
 
-    for(int i=0;i<n;i++){
-    arr[i] = scn.nextInt(); // for take input
+    for (int i = 0; i < n; i++) {
+      arr[i] = scn.nextInt(); // for take input
     }
-    int ans = findSpan(arr);
 
-    System.out.println("The span of this array will be : " + ans);
+    // findFloorCeil(arr, 10); // create a function for without written value
+
     scn.close();
   }
 }

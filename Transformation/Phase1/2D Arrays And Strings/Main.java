@@ -5,8 +5,16 @@ class Main{
 
 
   // find exit point:
+
+  // using a while loop due to undpredicatble of start to end index of an array:
   public static void findExitPoint(int[][] array){
-    
+    int dir = 0;
+    int row = 0;
+    int col = 0;
+
+    while(row < m && col < n && row >= 0 && col >= 0){
+      
+    }
   }
 
 

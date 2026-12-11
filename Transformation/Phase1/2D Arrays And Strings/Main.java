@@ -43,7 +43,29 @@ class Main {
                // of m value as an ans.
 
     }
-    System.out.println("The row: " +n + " & The column are: " +m);
+    System.out.println("The row: " + n + " & The column are: " + m); // output always ek last bracket ke uper.
+  }
+
+  // wave traversal:
+  public static void waveTraversal(int[][] arr) {
+
+    int n = arr.length; // for row ki length
+    int m = arr[0].length; // for col ki length
+
+    for (int col = 0; col < m; col++) {
+      if (col % 2 == 0) { // for even columns
+
+        for (int row = 0; row < n; row++) {
+          System.out.println(arr[row][col]);
+        }
+
+      } else { // for left columns ke liye
+        for (int row = n - 1; row > 0; row--) {
+          System.out.println(arr[row][col]);
+        }
+      }
+
+    }
   }
 
   public static void main(String[] args) {
@@ -78,26 +100,46 @@ class Main {
 
     // 2.) Print Exit Point:
 
-    System.out.println("Enter the value of m");
-    int m = scn.nextInt();
+    // System.out.println("Enter the value of m");
+    // int m = scn.nextInt();
 
-    System.out.println("Enter the value of n");
+    // System.out.println("Enter the value of n");
+    // int n = scn.nextInt();
+
+    // int[][] arr = new int[m][n];
+
+    // System.out.println("Fill all value's for 2D Array: ");
+
+    // for (int i = 0; i < m; i++) {
+
+    // for (int j = 0; j < n; j++) {
+    // arr[i][j] = scn.nextInt();
+
+    // }
+    // }
+
+    // findExitPoint(arr);
+
+    // 3.) Wave Traversal:
+
+    System.out.println("Enter size of row you want's: ");
     int n = scn.nextInt();
 
-    int[][] arr = new int[m][n];
+    System.out.println("Enter size of col you want's: ");
+    int m = scn.nextInt();
 
-    System.out.println("Fill all value's for 2D Array: ");
+    int[][] arr = new int[n][m];
 
-    for (int i = 0; i < m; i++) {
+    System.out.println("Enter value's of 2-D Array's: ");
 
-      for (int j = 0; j < n; j++) {
+    for (int i = 0; i < arr.length; i++) {
+      for (int j = 0; j < arr[0].length; j++) {
+
         arr[i][j] = scn.nextInt();
-
       }
     }
 
-    findExitPoint(arr);
-
+    waveTraversal(arr); // create a function of wave traversal
     scn.close();
   }
 }

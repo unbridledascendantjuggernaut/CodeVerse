@@ -68,6 +68,55 @@ class Main {
     }
   }
 
+
+  // print spiral
+
+  // it will works in only direction, whether it is:
+  // 1.) clockwise direction
+  //   OR:
+  // 2.) anti-clockwise direction
+  public static void printSpiral(int[][] arr){
+    // initializing:
+
+    // take example of n = 6
+    // take example of m = 6
+
+    int sr = 0; // starting row -> 0
+    int sc = 0; // starting col -> 0
+    int er = arr.length-1; // ending row -> till 5th idx
+    int ec = arr[0].length-1; // ending column -> till 5th idx
+
+    while((sr <= er) && (sc <= ec)){
+      // using as per condition main logic as first, then
+      
+      // left wall :
+
+     for(int col=sc, row=sr ; row<=er ; row++){ // towards anti-clockwise direction
+      System.out.println(arr[row][col]);
+     }
+     sc++; // removing first column from start
+
+     // down wall :
+
+     for(int row=er, col=sc; col<=ec ; col++){ // towards anti-clockwise direction
+      System.out.println(arr[row][col]);
+     }
+     er--; // removing last row
+
+     // right wall :
+     for(int row=er, col=ec; row>=sr; row--){ // towards anti-clockwise direction
+      System.out.println(arr[row][col]);
+     }
+     ec--; // removing last column from end
+
+     // top wall :
+     for(int col=ec,row=sr; col>=sc; col--){ // towards anti-clockwise direction
+      System.out.println(arr[row][col]);
+     }
+     sr++; // removing first row from start
+    }
+  }
+
   public static void main(String[] args) {
 
     Scanner scn = new Scanner(System.in);
@@ -122,24 +171,47 @@ class Main {
 
     // 3.) Wave Traversal:
 
-    System.out.println("Enter size of row you want's: ");
-    int n = scn.nextInt();
+    // System.out.println("Enter size of row you want's: ");
+    // int n = scn.nextInt();
 
-    System.out.println("Enter size of col you want's: ");
-    int m = scn.nextInt();
+    // System.out.println("Enter size of col you want's: ");
+    // int m = scn.nextInt();
 
+    // int[][] arr = new int[n][m];
+
+    // System.out.println("Enter value's of 2-D Array's: ");
+
+    // for (int i = 0; i < arr.length; i++) {
+    //   for (int j = 0; j < arr[0].length; j++) {
+
+    //     arr[i][j] = scn.nextInt();
+    //   }
+    // }
+
+    // waveTraversal(arr); // create a function of wave traversal
+
+
+    // 4.) Print spiral
+    System.out.println("Enter size of row's: ");
+
+    int n = scn.nextInt(); // taking size of row's
+
+    System.out.println("Enter size of columns's: ");
+
+    int m = scn.nextInt(); // taking size of column's
+
+    // initializing of an 2D Arrays:
     int[][] arr = new int[n][m];
 
-    System.out.println("Enter value's of 2-D Array's: ");
+    System.out.println("Enter all value's of 2D Arrays: ");
 
     for (int i = 0; i < arr.length; i++) {
-      for (int j = 0; j < arr[0].length; j++) {
-
+      for (int j = 0; j < arr[i].length; j++) {
         arr[i][j] = scn.nextInt();
       }
     }
 
-    waveTraversal(arr); // create a function of wave traversal
+    printSpiral(arr); // calling a function for print spiral
     scn.close();
   }
 }

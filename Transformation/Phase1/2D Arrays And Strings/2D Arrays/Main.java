@@ -86,7 +86,6 @@ class Main {
     int ec = arr[0].length - 1; // ending column -> till 5th idx
 
     while ((sr <= er) && (sc <= ec)) {
-      // using as per condition main logic as first, then
 
       // left wall :
 

@@ -27,7 +27,19 @@ class Introduction{
 
     // for checking the get value by using output
 
-    System.out.println(al.get(1));
+    System.out.println(al.get(1)); // syntax of get:
+
+    // for finding the size:
+
+    // al.size(); // the syntax of finding the size.
+
+    System.out.println(al.size()); // for printing the size output -> for checking
+
+    // if remove any value from any index:
+
+    // al.remove(idx);
+
+    al.remove(0);
 
     
   }

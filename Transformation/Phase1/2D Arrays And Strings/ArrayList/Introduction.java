@@ -1,6 +1,6 @@
 // ArrayList is a part of Dynamic Array.
 
-import java.util.Scanner; // package for taking input by user
+// import java.util.Scanner; // package for taking input by user
 import java.util.ArrayList; // package for taking an arraylist in java or a part of dsa
 
 

@@ -70,32 +70,32 @@ class Main {
     // full ans:
     int ans = num * smallerAns;
 
-
     return ans;
   }
 
   // Find x raised to power y
 
-  public static int xRaisedY(int x, int y){
-    
+  public static int xRaisedY(int x, int y) {
+
     // base condition:
-    if(y==0) return 1;
-    
+    if (y == 0)
+      return 1;
+
     // smaller Ans:
-    int smallerAns = xRaisedY(x,y-1);
+    int smallerAns = xRaisedY(x, y - 1);
 
     // full ans:
-    int ans = x*smallerAns;
+    int ans = x * smallerAns;
 
     return ans;
   }
 
   // Find x raised power y by optimized:
 
-  public static int xRaisedYOptimized(int x,int y){
+  public static int xRaisedYOptimized(int x, int y) {
 
     // base condition:
-    if(y == 0){
+    if (y == 0) {
       return 1;
     }
 
@@ -103,11 +103,11 @@ class Main {
     int smallerAns = xRaisedYOptimized(x, y / 2);
 
     // full Ans:
-    int ans = smallerAns*smallerAns;
+    int ans = smallerAns * smallerAns;
 
     // if y is odd - edge case:
-    if(y%2 != 0){
-      ans = x*ans;
+    if (y % 2 != 0) {
+      ans = x * ans;
     }
 
     return ans;
@@ -123,7 +123,7 @@ class Main {
     // printDecreasingIncreasing(5);
     // int ans = findFactorial(5);
     // int ans = xRaisedY(2,7);
-    int ans = xRaisedYOptimized(2,7);
+    int ans = xRaisedYOptimized(2, 7);
 
     System.out.println(ans);
   }

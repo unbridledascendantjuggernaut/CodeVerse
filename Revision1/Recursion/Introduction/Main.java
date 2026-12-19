@@ -113,9 +113,33 @@ class Main {
     return ans;
   }
 
+  // print ZigZag:
+  public static void printZigZag(int num) {
 
+    // base case:
+    if (num == 0) {
+      return;
+    }
+
+    // full answer:
+    System.out.print(num + ", ");
+
+    // smaller case:
+    printZigZag(num - 1);
+
+    // full answer:
+    System.out.print(num + ", ");
+
+    // smaller case:
+    printZigZag(num - 1);
+
+    // full answer:
+    System.out.print(num + ", ");
+
+  }
 
   
+
   public static void main(String[] args) {
 
     // printDecreasing(5);
@@ -123,8 +147,9 @@ class Main {
     // printDecreasingIncreasing(5);
     // int ans = findFactorial(5);
     // int ans = xRaisedY(2,7);
-    int ans = xRaisedYOptimized(2, 7);
+    // int ans = xRaisedYOptimized(2, 7);
+    printZigZag(3);
 
-    System.out.println(ans);
+    // System.out.println(ans);
   }
 }
